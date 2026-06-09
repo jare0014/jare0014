@@ -36,6 +36,12 @@ I bridge the gap between advanced scientific modeling and practical systems engi
 * **Engineering Highlights:**
   * Handled Electron renderer thread blocks by wrapping API validation queries in an asynchronous `Promise.race` wrapper, enforcing graceful network timeouts.
 
+### 🐙 [Git Logger](https://github.com/jare0014/git-logger)
+*Obsidian automation plugin bridging local version control with daily knowledge management.*
+* **Tech Stack:** JavaScript (Obsidian API), Node.js `child_process`.
+* **Engineering Highlights:**
+  * Safely parallelized native `git log` CLI fetches across multiple disconnected local repositories using asynchronous `Promise.all` executions without blocking the Obsidian Electron UI thread.
+
 ---
 
 ## 🛠️ Technical Toolkit
