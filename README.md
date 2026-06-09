@@ -1,16 +1,46 @@
-## Hi there 👋
+# Hi, I'm Alex Jarecki 👋
 
-<!--
-**jare0014/jare0014** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+### Software Engineer | Scientific Computing & Systems Automation
 
-Here are some ideas to get you started:
+I bridge the gap between advanced scientific modeling and practical systems engineering. I build computational physics simulations, design secure local-first productivity tools, and architect automated AI ingestion pipelines.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+---
+
+## 🚀 Key Projects
+
+### 🌌 [Chaos Dashboard](https://github.com/ajarecki/chaos-dashboard)
+*Interactive computational physics playground for simulating deterministic chaos and gravitational dynamics.*
+* **Physics Engine:** Models chaotic multi-body systems, Lagrangian mechanics (Double Pendulum), and stochastic polymers.
+* **Tech Stack:** Python, NumPy, SciPy (`DOP853` integrator), Matplotlib, Plotly, Streamlit.
+* **Engineering Highlights:**
+  * Resolved stroboscopic aliasing artifacts by decoupling dynamic temporal rendering steps from physics engine calculations.
+  * Stabilized close-proximity gravitational encounters by implementing numerical softening factors ($\epsilon$) to prevent floating-point rounding errors and artificial energy creation.
+* **Demo:** [Live Streamlit App](https://chaos-dashboard-khpbj6y6jeedqurug9j6m4.streamlit.app/)
+
+### 🧠 [Obsidian Knowledge Pipeline](https://github.com/ajarecki/obsidian-knowledge-pipeline)
+*Automated AI-powered note classification, web scraping, and summarization pipeline for local knowledge graphs.*
+* **Tech Stack:** JavaScript (Obsidian API), Python (`BeautifulSoup`, `re`), Google Gemini API, Ollama (Local LLM), NotebookLM CLI.
+* **Engineering Highlights:**
+  * Developed a regex-based **Unicode Math Bridge** that dynamically translates LaTeX math syntax (e.g. `$$x^T Ax$$` $\rightarrow$ `xᵀ Ax`) to native Unicode, preventing rendering crashes in Mermaid.js mind maps.
+  * Designed self-healing state-machine rollbacks that reset failed source document uploads, ensuring zero pipeline deadlocks.
+
+### 🔒 [Google Keep Sync & OS Keychain Migration](https://github.com/ajarecki/google-keep-sync)
+*Secure ingestion pipeline syncing Google Keep notes to a local relationship-driven Markdown vault.*
+* **Tech Stack:** Python (`gkeepapi`, `keyring`), JavaScript, Windows Credential Manager / macOS Keychain.
+* **Engineering Highlights:**
+  * Implemented a stateless OAuth token write-back mechanism that passes refreshed credentials strictly via memory environment variables and OS keychains, keeping active session keys entirely off the disk at rest.
+
+### ⚡ [Schedule Assistant & Focus Timer](https://github.com/ajarecki/schedule-assistant-focus-timer)
+*Timeblocked calendar dashboard aggregating Google Calendar, Google Tasks, and Todoist with bidirectional sync.*
+* **Tech Stack:** Node.js, Todoist API, Google Tasks API, Tkinter, Gemini API.
+* **Engineering Highlights:**
+  * Handled Electron renderer thread blocks by wrapping API validation queries in an asynchronous `Promise.race` wrapper, enforcing graceful network timeouts.
+
+---
+
+## 🛠️ Technical Toolkit
+
+* **Languages:** Python, JavaScript (ES6+), Node.js, HTML5/CSS3, SQL, PowerShell
+* **Scientific Computing:** NumPy, SciPy, Matplotlib, SymPy, Plotly, Streamlit
+* **AI & API Integration:** Google Gemini API, Ollama, Google Health API v4, Todoist Sync, Fitbit REST API
+* **Security & Systems:** Windows Credential Manager / macOS Keychain, Python `keyring`, Virtual Environments
