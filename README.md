@@ -8,7 +8,7 @@ I bridge the gap between advanced scientific modeling and practical systems engi
 
 ## 🚀 Key Projects
 
-### 🌌 [Chaos Dashboard](https://github.com/ajarecki/chaos-dashboard)
+### 🌌 [Chaos Dashboard](https://github.com/jare0014/chaos-dashboard)
 *Interactive computational physics playground for simulating deterministic chaos and gravitational dynamics.*
 * **Physics Engine:** Models chaotic multi-body systems, Lagrangian mechanics (Double Pendulum), and stochastic polymers.
 * **Tech Stack:** Python, NumPy, SciPy (`DOP853` integrator), Matplotlib, Plotly, Streamlit.
@@ -17,20 +17,20 @@ I bridge the gap between advanced scientific modeling and practical systems engi
   * Stabilized close-proximity gravitational encounters by implementing numerical softening factors ($\epsilon$) to prevent floating-point rounding errors and artificial energy creation.
 * **Demo:** [Live Streamlit App](https://chaos-dashboard-khpbj6y6jeedqurug9j6m4.streamlit.app/)
 
-### 🧠 [Obsidian Knowledge Pipeline](https://github.com/ajarecki/obsidian-knowledge-pipeline)
+### 🧠 [Obsidian Knowledge Pipeline](https://github.com/jare0014/obsidian-knowledge-pipeline)
 *Automated AI-powered note classification, web scraping, and summarization pipeline for local knowledge graphs.*
 * **Tech Stack:** JavaScript (Obsidian API), Python (`BeautifulSoup`, `re`), Google Gemini API, Ollama (Local LLM), NotebookLM CLI.
 * **Engineering Highlights:**
   * Developed a regex-based **Unicode Math Bridge** that dynamically translates LaTeX math syntax (e.g. `$$x^T Ax$$` $\rightarrow$ `xᵀ Ax`) to native Unicode, preventing rendering crashes in Mermaid.js mind maps.
   * Designed self-healing state-machine rollbacks that reset failed source document uploads, ensuring zero pipeline deadlocks.
 
-### 🔒 [Google Keep Sync & OS Keychain Migration](https://github.com/ajarecki/google-keep-sync)
+### 🔒 [Google Keep Sync & OS Keychain Migration](https://github.com/jare0014/google-keep-sync)
 *Secure ingestion pipeline syncing Google Keep notes to a local relationship-driven Markdown vault.*
 * **Tech Stack:** Python (`gkeepapi`, `keyring`), JavaScript, Windows Credential Manager / macOS Keychain.
 * **Engineering Highlights:**
   * Implemented a stateless OAuth token write-back mechanism that passes refreshed credentials strictly via memory environment variables and OS keychains, keeping active session keys entirely off the disk at rest.
 
-### ⚡ [Schedule Assistant & Focus Timer](https://github.com/ajarecki/schedule-assistant-focus-timer)
+### ⚡ [Schedule Assistant & Focus Timer](https://github.com/jare0014/schedule-assistant-focus-timer)
 *Timeblocked calendar dashboard aggregating Google Calendar, Google Tasks, and Todoist with bidirectional sync.*
 * **Tech Stack:** Node.js, Todoist API, Google Tasks API, Tkinter, Gemini API.
 * **Engineering Highlights:**
