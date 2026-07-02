@@ -32,17 +32,19 @@ I bridge the gap between advanced scientific modeling and practical systems engi
 * **Engineering Highlights:**
   * Implemented a stateless OAuth token write-back mechanism that passes refreshed credentials strictly via memory environment variables and OS keychains, keeping active session keys entirely off the disk at rest.
 
-### ⚡ [Schedule Assistant & Focus Timer](https://github.com/jare0014/schedule-assistant-focus-timer)
-*Timeblocked calendar dashboard aggregating Google Calendar, Google Tasks, and Todoist with bidirectional sync.*
+### ⚡ [Schedule Assistant, Focus Timer & LifeOS](https://github.com/jare0014/schedule-assistant-focus-timer)
+*Timeblocked calendar dashboard and local LifeOS engine aggregating Google Calendar, Google Tasks, and Todoist with bidirectional sync.*
 * **Tech Stack:** Node.js, Todoist API, Google Tasks API, Tkinter, Gemini API.
 * **Engineering Highlights:**
   * Handled Electron renderer thread blocks by wrapping API validation queries in an asynchronous `Promise.race` wrapper, enforcing graceful network timeouts.
+  * Integrated direct LifeOS scheduler updates, timeblocking, habit telemetry, and core routine aggregation.
 
-### 🐙 [Git Logger](https://github.com/jare0014/git-logger)
-*Obsidian automation plugin bridging local version control with daily knowledge management.*
-* **Tech Stack:** JavaScript (Obsidian API), Node.js `child_process`.
+### 📊 [Omni-Logger & Git Integration](https://github.com/jare0014/omni-logger)
+*Multimodal health dashboard and Obsidian version control logging plugin aggregating Fitbit, Google Health API v4, and local Git commit telemetry.*
+* **Tech Stack:** Python (`Bleak` BLE, OCR, Fitbit REST API), JavaScript (Obsidian API), Node.js `child_process`.
 * **Engineering Highlights:**
-  * Safely parallelized native `git log` CLI fetches across multiple disconnected local repositories using asynchronous `Promise.all` executions without blocking the Obsidian Electron UI thread.
+  * Synchronizes Fitbit telemetry, Google Health REST data, and clipboard screenshot OCR streams into local markdown data stores.
+  * Safely parallelizes native `git log` CLI fetches across multiple disconnected local repositories using asynchronous `Promise.all` executions without blocking the Obsidian Electron UI thread.
 
 ---
 
