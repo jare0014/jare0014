@@ -17,6 +17,14 @@ I bridge the gap between advanced scientific modeling and practical systems engi
   * Stabilized close-proximity gravitational encounters by implementing numerical softening factors ($\epsilon$) to prevent floating-point rounding errors and artificial energy creation.
 * **Demo:** [Live Streamlit App](https://chaos-dashboard-khpbj6y6jeedqurug9j6m4.streamlit.app/)
 
+### 🩺 [HL7 NL-to-SQL Clinical Data Engine](https://github.com/jare0014/hl7-nl-to-sql)
+*Secure clinical natural language to SQL translator, observation pipeline, and RAG search dashboard.*
+* **Tech Stack:** Python (`ChromaDB` vector database, `keyring`), SQLite, Tailscale, Google Gemini API, Ollama (`qwen2.5-coder:7b`).
+* **Engineering Highlights:**
+  * Developed a vector-indexed synonym mapper inside ChromaDB to fuzzy-correct medical spelling anomalies and normalize observational test codes before query execution.
+  * Designed an isolated WireGuard (Tailscale) network bridge to execute local inference calls securely without transferring clinical patient data to third-party public clouds.
+  * Built a standalone credential management installer using the OS Keychain to prevent plaintext API token leaks at rest.
+
 ### 🧠 [Obsidian Knowledge Pipeline](https://github.com/jare0014/obsidian-knowledge-pipeline)
 *Automated AI-powered note classification, web scraping, and summarization pipeline for local knowledge graphs.*
 * **Tech Stack:** JavaScript (Obsidian API), Python (`BeautifulSoup`, `re`), Google Gemini API, Ollama (Local LLM), NotebookLM CLI.
@@ -40,10 +48,12 @@ I bridge the gap between advanced scientific modeling and practical systems engi
   * Integrated direct LifeOS scheduler updates, timeblocking, habit telemetry, and core routine aggregation.
 
 ### 📊 [Omni-Logger & Git Integration](https://github.com/jare0014/omni-logger)
-*Multimodal health dashboard and Obsidian version control logging plugin aggregating Fitbit, Google Health API v4, and local Git commit telemetry.*
+*Multimodal health dashboard, Bluetooth sync interface, and Git commit log aggregator plugin.*
 * **Tech Stack:** Python (`Bleak` BLE, OCR, Fitbit REST API), JavaScript (Obsidian API), Node.js `child_process`.
 * **Engineering Highlights:**
-  * Synchronizes Fitbit telemetry, Google Health REST data, and clipboard screenshot OCR streams into local markdown data stores.
+  * Developed an interactive **Bluetooth Pairing Wizard** inside the Obsidian interface that manages local `Bleak` clients, unlocks secure Lorax protocol handshakes, and logs device telemetry (HRV, metrics).
+  * Engineered a local-database-supported **Food Registry & Ingestion Wizard** that posts meals directly to the Google Health API (v4) and maintains a local dictionary of nutrition values.
+  * Implemented clipboard screenshot OCR ingestion for logging workouts, focus logs, and daily scores using Google Gemini / local Ollama models.
   * Safely parallelizes native `git log` CLI fetches across multiple disconnected local repositories using asynchronous `Promise.all` executions without blocking the Obsidian Electron UI thread.
 
 ---
