@@ -33,6 +33,7 @@ I bridge the gap between advanced scientific modeling and practical systems engi
   * Designed self-healing state-machine rollbacks that reset failed source document uploads, ensuring zero pipeline deadlocks.
   * Implemented a dynamic **NotebookLM Local Executable Resolver** that parses Python's `sys.executable` path to execute virtual-environment binaries on Windows without global environment dependencies.
   * Engineered an **Active Note Structuring & Auto-Renamer** that scrapes target URLs, runs LLM-based categorization, formats Obsidian buttons, and dynamically sanitizes and renames note filenames for filesystem safety.
+  * Integrated an HTTP **Podcast Audio Server** (`podcast_server.py`) that dynamically loads port settings from the plugin's configuration data and streams generated MP3s directly to media scrubbers.
 
 ### 🔒 [Google Keep Sync & OS Keychain Migration](https://github.com/jare0014/google-keep-sync)
 *Secure ingestion pipeline syncing Google Keep notes to a local relationship-driven Markdown vault.*
