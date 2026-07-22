@@ -11,6 +11,7 @@ I bridge the gap between advanced scientific modeling and practical systems engi
 ### 🧠 [Always-On Memory Agent](https://github.com/jare0014/always-on-memory-agent-obsidian)
 *Always-on personal memory and intelligence system powered by Google ADK multi-agent orchestrator, Gemini 3.5 Flash-Lite, and a native Obsidian Desktop Plugin.*
 * **Tech Stack:** Python, Google ADK (Agent Development Kit), Gemini 3.5 Flash-Lite, SQLite Vector DB, TypeScript (Obsidian API), Windows Credential Manager.
+* **Architecture Note:** Independent desktop integration adapted from open-source memory architecture samples in the Google Cloud Generative AI Repository.
 * **Engineering Highlights:**
   * **Zero-Flicker Native UI:** Engineered a custom native `obsidian.ItemView` side panel (`MemoryAgentView`) with explicit inline `cssText` DOM styling, eliminating raw Dataview JS code rendering flashes.
   * **Zero-Trust Keychain Ingestion:** Wiped plain-text API keys from disk files and dynamically injected secrets from OS SecretStorage at runtime.
