@@ -8,6 +8,22 @@ I bridge the gap between advanced scientific modeling and practical systems engi
 
 ## 🚀 Key Projects
 
+### 🧠 [Always-On Memory Agent](https://github.com/jare0014/always-on-memory-agent-obsidian)
+*Always-on personal memory and intelligence system powered by Google ADK multi-agent orchestrator, Gemini 3.5 Flash-Lite, and a native Obsidian Desktop Plugin.*
+* **Tech Stack:** Python, Google ADK (Agent Development Kit), Gemini 3.5 Flash-Lite, SQLite Vector DB, TypeScript (Obsidian API), Windows Credential Manager.
+* **Engineering Highlights:**
+  * **Zero-Flicker Native UI:** Engineered a custom native `obsidian.ItemView` side panel (`MemoryAgentView`) with explicit inline `cssText` DOM styling, eliminating raw Dataview JS code rendering flashes.
+  * **Zero-Trust Keychain Ingestion:** Wiped plain-text API keys from disk files and dynamically injected secrets from OS SecretStorage at runtime.
+  * **Background Folder Watching & Auto-Crawl:** Monitors vault inbox directories and automatically runs a background vault crawl sweep 5 seconds after launch to index modified notes.
+
+### 📈 [Quant Algorithmic Trading Engine](https://github.com/jare0014/Quant)
+*Deployable algorithmic trading analysis, portfolio performance tracker, and automated market scan suite with Robinhood integration.*
+* **Tech Stack:** Python, Robinhood Node Bridge, EOD Historical Data, SQLite Data Lake, NumPy, Matplotlib, Windows Task Scheduler, VBScript.
+* **Engineering Highlights:**
+  * **Vectorized NumPy Pricing (100x Speedup):** Re-engineered EOD price slicing and technical indicator math using raw pre-loaded NumPy arrays, reducing 6-year daily rebalancing simulations from 6+ minutes to under 25 seconds.
+  * **Headless Task Execution:** Converted intraday market scans to 100% invisible background VBScript execution wrappers (`mode 0`), eliminating desktop Command Prompt popups during active trading hours.
+  * **Staggered Liquidity Reserve & PDT Guard:** Enforces 50% liquidity preservation rules and automated Pattern Day Trader guardrails.
+
 ### 🌌 [Chaos Dashboard](https://github.com/jare0014/chaos-dashboard)
 *Interactive computational physics playground for simulating deterministic chaos and gravitational dynamics.*
 * **Physics Engine:** Models chaotic multi-body systems, Lagrangian mechanics (Double Pendulum), and stochastic polymers.
