@@ -37,11 +37,11 @@ I bridge the gap between advanced scientific modeling and practical systems engi
 
 #### 🩺 [HL7 NL-to-SQL Clinical Data Engine](https://github.com/jare0014/hl7-nl-to-sql)
 *Secure clinical natural language to SQL translator, observation pipeline, and RAG search dashboard.*
-* **Tech Stack:** Python (`ChromaDB` vector database, `keyring`), SQLite, Tailscale, Google Gemini API, Ollama (`qwen2.5-coder:7b`).
+* **Tech Stack:** Python, Streamlit, ChromaDB Vector Store, SQLite, Tailscale, Google Gemini API, Ollama (`qwen2.5-coder:7b`).
 * **Engineering Highlights:**
-  * Developed a vector-indexed synonym mapper inside ChromaDB to fuzzy-correct medical spelling anomalies and normalize observational test codes before query execution.
-  * Designed an isolated WireGuard (Tailscale) network bridge to execute local inference calls securely without transferring clinical patient data to third-party public clouds.
-  * Built a standalone credential management installer using the OS Keychain to prevent plaintext API token leaks at rest.
+  * **Interactive Streamlit Web Dashboard:** Built a standalone clinical search web app (`streamlit_app.py`) featuring instant natural language queries, RAG synonym resolution, and Plotly observation analytics.
+  * **ChromaDB Vector Synonym Mapper:** Vector-indexed term mapper inside ChromaDB that fuzzy-corrects medical terminology and normalizes LOINC/SNOMED test codes before query execution.
+  * **Privacy-Preserving Network Architecture:** Designed an isolated WireGuard (Tailscale) network bridge to execute local inference calls securely without transferring clinical patient data to third-party public clouds.
 
 ---
 
