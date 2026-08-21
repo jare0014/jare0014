@@ -23,7 +23,7 @@ I bridge the gap between advanced scientific modeling and practical systems engi
 
 ### 📈 Quantitative Finance & Algorithmic Trading
 
-#### 📈 [Quant Algorithmic Trading Engine](https://github.com/jare0014/Quant)
+#### 📈 Quant Algorithmic Trading Engine *(Proprietary)*
 *Deployable algorithmic trading analysis, portfolio performance tracker, and automated market scan suite with Robinhood integration.*
 * **Tech Stack:** Python, Robinhood Node Bridge, EOD Historical Data, SQLite Data Lake, NumPy, Matplotlib, Windows Task Scheduler, VBScript.
 * **Engineering Highlights:**
@@ -42,6 +42,13 @@ I bridge the gap between advanced scientific modeling and practical systems engi
   * **Interactive Streamlit Web Dashboard:** Built a standalone clinical search web app (`streamlit_app.py`) featuring instant natural language queries, RAG synonym resolution, and Plotly observation analytics.
   * **ChromaDB Vector Synonym Mapper:** Vector-indexed term mapper inside ChromaDB that fuzzy-corrects medical terminology and normalizes LOINC/SNOMED test codes before query execution.
   * **Privacy-Preserving Network Architecture:** Designed an isolated WireGuard (Tailscale) network bridge to execute local inference calls securely without transferring clinical patient data to third-party public clouds.
+
+#### 🏃 [Obsidian Health Connect](https://github.com/jare0014/obsidian-health-connect)
+*Direct Health Connect / Google Health integration and automated Dataview telemetry for Obsidian.*
+* **Tech Stack:** TypeScript (Obsidian API), Health Connect API, Dataview, Chart.js.
+* **Engineering Highlights:**
+  * Automated background synchronization pipeline importing Sleep, HRV, Readiness, and Step metrics directly into local Markdown frontmatter.
+  * Fully customizable Dataview dashboards and readiness scoring cards with zero third-party cloud data exposure.
 
 ---
 
@@ -80,14 +87,14 @@ I bridge the gap between advanced scientific modeling and practical systems engi
 *Multimodal health dashboard, Bluetooth sync interface, and Git commit log aggregator plugin.*
 * **Tech Stack:** Python (`Bleak` BLE, OCR, Fitbit REST API), JavaScript (Obsidian API), Node.js `child_process`.
 * **Engineering Highlights:**
-  * Developed an interactive **Bluetooth Pairing Wizard** inside the Obsidian interface that manages local `Bleak` clients, unlocks secure Lorax protocol handshakes, and logs device telemetry (HRV, metrics).
+  * Developed an interactive **Bluetooth Pairing Wizard** inside the Obsidian interface that manages local `Bleak` clients, unlocks secure BLE peripheral challenge-response handshakes, and logs device telemetry (HRV, metrics).
   * Safely parallelizes native `git log` CLI fetches across multiple disconnected local repositories using asynchronous `Promise.all` executions without blocking the Obsidian Electron UI thread.
 
 ---
 
 ## 🛠️ Technical Toolkit
 
-* **Languages:** Python, JavaScript (ES6+), Node.js, HTML5/CSS3, SQL, PowerShell
+* **Languages:** Python, TypeScript, JavaScript (ES6+), Node.js, HTML5/CSS3, SQL, PowerShell
 * **Scientific Computing:** NumPy, SciPy, Matplotlib, SymPy, Plotly, Streamlit
 * **AI & API Integration:** Google Gemini API, Ollama, Google Health API v4, Todoist Sync, Fitbit REST API
 * **Security & Systems:** Windows Credential Manager / macOS Keychain, Python `keyring`, Virtual Environments
