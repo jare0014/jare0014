@@ -2,7 +2,9 @@
 
 ### Software Engineer | Scientific Computing & Systems Automation
 
-I bridge the gap between advanced scientific modeling and practical systems engineering. I build computational physics simulations, design secure local-first productivity tools, and architect automated AI ingestion pipelines.
+I connect healthcare operations, data integration, and software engineering through Obsidian tools, clinical-data projects, and scientific computing.
+
+Start with **[Health Connect](https://github.com/jare0014/obsidian-health-connect)** for desktop health dashboards, **[HL7 NL-to-SQL](https://github.com/jare0014/hl7-nl-to-sql)** for clinical-data exploration, and **[Schedule Assistant](https://github.com/jare0014/schedule-assistant-focus-timer)** for daily planning.
 
 ---
 
@@ -44,11 +46,12 @@ I bridge the gap between advanced scientific modeling and practical systems engi
   * **Privacy-Preserving Network Architecture:** Designed an isolated WireGuard (Tailscale) network bridge to execute local inference calls securely without transferring clinical patient data to third-party public clouds.
 
 #### 🏃 [Obsidian Health Connect](https://github.com/jare0014/obsidian-health-connect)
-*Direct Health Connect / Google Health integration and automated Dataview telemetry for Obsidian.*
-* **Tech Stack:** TypeScript (Obsidian API), Health Connect API, Dataview, Chart.js.
+*Desktop Obsidian health charts from daily notes, optional Google Health cloud sync, and Apple Health JSON exports.*
+* **Tech Stack:** TypeScript, Obsidian API, Google OAuth, Markdown, and SVG charts.
 * **Engineering Highlights:**
   * Automated background synchronization pipeline importing Sleep, HRV, Readiness, and Step metrics directly into local Markdown frontmatter.
-  * Fully customizable Dataview dashboards and readiness scoring cards with zero third-party cloud data exposure.
+  * Configurable dashboard cards and formulas; cloud sync is optional and uses Google APIs.
+  * **Try it:** [Account-free sample-data walkthrough](https://github.com/jare0014/obsidian-health-connect/blob/main/docs/TRY-THE-DASHBOARD.md). Desktop-only beta; no direct Android Health Connect reader.
 
 ---
 
