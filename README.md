@@ -1,5 +1,7 @@
 # Hi, I'm Alex Jarecki 👋
 
+> **Local verification review (2026-10-04):** Feature documentation does not establish measured performance, production readiness or compliance. Marked claims require primary evidence before public reuse. This local review has not been published.
+
 ### Software Engineer | Scientific Computing & Systems Automation
 
 I connect healthcare operations, data integration, and software engineering through Obsidian tools, clinical-data projects, and scientific computing.
@@ -29,8 +31,8 @@ Start with **[Health Connect](https://github.com/jare0014/obsidian-health-connec
 *Deployable algorithmic trading analysis, portfolio performance tracker, and automated market scan suite with Robinhood integration.*
 * **Tech Stack:** Python, Robinhood Node Bridge, EOD Historical Data, SQLite Data Lake, NumPy, Matplotlib, Windows Task Scheduler, VBScript.
 * **Engineering Highlights:**
-  * **Vectorized NumPy Pricing (100x Speedup):** Re-engineered EOD price slicing and technical indicator math using raw pre-loaded NumPy arrays, reducing 6-year daily rebalancing simulations from 6+ minutes to under 25 seconds.
-  * **Headless Task Execution:** Converted intraday market scans to 100% invisible background VBScript execution wrappers (`mode 0`), eliminating desktop Command Prompt popups during active trading hours.
+> **UNVERIFIED PORTFOLIO CLAIM (2026-10-04):**   * **Vectorized NumPy Pricing (100x Speedup):** Re-engineered EOD price slicing and technical indicator math using raw pre-loaded NumPy arrays, reducing 6-year daily rebalancing simulations from 6+ minutes to under 25 seconds.
+> **UNVERIFIED PORTFOLIO CLAIM (2026-10-04):**   * **Headless Task Execution:** Converted intraday market scans to 100% invisible background VBScript execution wrappers (`mode 0`), eliminating desktop Command Prompt popups during active trading hours.
   * **Staggered Liquidity Reserve & PDT Guard:** Enforces 50% liquidity preservation rules and automated Pattern Day Trader guardrails.
 
 ---
@@ -43,7 +45,7 @@ Start with **[Health Connect](https://github.com/jare0014/obsidian-health-connec
 * **Engineering Highlights:**
   * **Interactive Streamlit Web Dashboard:** Built a standalone clinical search web app (`streamlit_app.py`) featuring instant natural language queries, RAG synonym resolution, and Plotly observation analytics.
   * **ChromaDB Vector Synonym Mapper:** Vector-indexed term mapper inside ChromaDB that fuzzy-corrects medical terminology and normalizes LOINC/SNOMED test codes before query execution.
-  * **Privacy-Preserving Network Architecture:** Designed an isolated WireGuard (Tailscale) network bridge to execute local inference calls securely without transferring clinical patient data to third-party public clouds.
+> **UNVERIFIED PORTFOLIO CLAIM (2026-10-04):**   * **Privacy-Preserving Network Architecture:** Designed an isolated WireGuard (Tailscale) network bridge to execute local inference calls securely without transferring clinical patient data to third-party public clouds.
 
 #### 🏃 [Obsidian Health Connect](https://github.com/jare0014/obsidian-health-connect)
 *Desktop Obsidian health charts from daily notes, optional Google Health cloud sync, and Apple Health JSON exports.*
@@ -62,8 +64,8 @@ Start with **[Health Connect](https://github.com/jare0014/obsidian-health-connec
 * **Tech Stack:** Python, Google ADK (Agent Development Kit), Gemini 3.5 Flash-Lite, SQLite Vector DB, TypeScript (Obsidian API), Windows Credential Manager.
 * **Architecture Note:** Independent desktop integration adapted from open-source memory architecture samples in the Google Cloud Generative AI Repository.
 * **Engineering Highlights:**
-  * **Zero-Flicker Native UI:** Engineered a custom native `obsidian.ItemView` side panel (`MemoryAgentView`) with explicit inline `cssText` DOM styling, eliminating raw Dataview JS code rendering flashes.
-  * **Zero-Trust Keychain Ingestion:** Wiped plain-text API keys from disk files and dynamically injected secrets from OS SecretStorage at runtime.
+  * **Native UI (visual outcome requires a recorded check):** Engineered a custom native `obsidian.ItemView` side panel (`MemoryAgentView`) with explicit inline `cssText` DOM styling, eliminating raw Dataview JS code rendering flashes.
+> **UNVERIFIED PORTFOLIO CLAIM (2026-10-04):**   * **Keychain Ingestion:** Implemented OS SecretStorage-based runtime injection. Complete plaintext elimination and hardware backing remain unverified.
   * **Background Folder Watching & Auto-Crawl:** Monitors vault inbox directories and automatically runs a background vault crawl sweep 5 seconds after launch to index modified notes.
 
 #### 📓 [Obsidian Knowledge Pipeline](https://github.com/jare0014/obsidian-knowledge-pipeline)
@@ -78,7 +80,7 @@ Start with **[Health Connect](https://github.com/jare0014/obsidian-health-connec
 *Secure ingestion pipeline syncing Google Keep notes to a local relationship-driven Markdown vault.*
 * **Tech Stack:** Python (`gkeepapi`, `keyring`), JavaScript, Windows Credential Manager / macOS Keychain.
 * **Engineering Highlights:**
-  * Implemented a stateless OAuth token write-back mechanism that passes refreshed credentials strictly via memory environment variables and OS keychains, keeping active session keys entirely off the disk at rest.
+> **UNVERIFIED PORTFOLIO CLAIM (2026-10-04):**   * Implemented a stateless OAuth token write-back mechanism that passes refreshed credentials strictly via memory environment variables and OS keychains, keeping active session keys entirely off the disk at rest.
 
 #### ⚡ [Schedule Assistant & Focus Triage Console](https://github.com/jare0014/schedule-assistant-focus-timer)
 *Timeblocked calendar dashboard and task triage engine aggregating Google Calendar, Google Tasks, and Todoist with bidirectional sync.*
