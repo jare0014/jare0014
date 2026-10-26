@@ -13,25 +13,27 @@ Start with **[Clinical Interface Bridge](https://github.com/jare0014/clinical-in
 ### 1. 🩺 Healthcare Interoperability & Clinical Operations
 
 #### 🏥 [Clinical Interface Bridge](https://github.com/jare0014/clinical-interface-bridge)
-*Multi-standard clinical interface engine translating HL7 v2.x (`ADT^A01`, `ORU^R01`) and HL7 C-CDA R2.1 XML documents into FHIR R4 Bundles, backed by a zero-PHI local RAG copilot.*
-* **Tech Stack:** Python, Mirth Connect 4.5, HAPI FHIR R4, `hl7apy`, `defusedxml`, FastAPI, ChromaDB, Ollama (`qwen2.5:7b`), Docker Compose, Playwright (`pytest`).
+*Containerized MLLP/HL7 v2.5.1-to-FHIR R4 clinical integration pipeline, C-CDA XML specialty RAG staging engine, and FastAPI AthenaPractice clinical portal.*
+* **Tech Stack:** Python, NextGen (Mirth) Connect 4.5.2, HAPI FHIR R4 JPA, Java (`DeployBridgeChannels.java`), Rhino JS / E4X, `xml.etree.ElementTree`, FastAPI, SQLite, Local Ollama, Docker Compose (`30/30` offline unit & portal tests passing).
 * **Engineering Highlights:**
-  * **Multi-Standard Ingestion (`ORU^R01` & C-CDA R2.1):** Parses HL7 v2.x lab messages and `urn:hl7-org:v3` Continuity of Care Documents (`defusedxml`) into FHIR R4 `Patient`, `Condition` (SNOMED CT), `MedicationStatement` (RxNorm), and `Observation` (LOINC) resources (`tests/test_ccda_parser.py`).
-  * **Strict Loopback Egress Guard (`local_vector_indexer.py`):** Enforces parsed hostname verification (`urllib.parse.urlparse`) restricting vector indexing and RAG inference calls strictly to `localhost`, `127.0.0.1`, and `::1` (`24/24` unit, C-CDA, and security tests passing).
-  * **Idempotent FHIR Transaction Routing & DLQ:** Deterministic `Patient?identifier=` upsert resolution with Dead-Letter Queue (`dlq/`) payload isolation and correlation-ID audit logging.
+  * **Containerized MLLP-to-FHIR R4 Channels:** Ingests HL7 v2.5.1 `ADT^A01` (Port `6661`) and `ORU^R01` (Port `6662`) messages framed with MLLP (`0x0B..0x1C0D`), applies an in-engine `ER7Serializer` fallback and E4X `XMLList` iteration fix, and routes `Patient` and LOINC-coded `Observation` resources with critical panic flags (`HH`/`LL`/`HU`) into HAPI FHIR JPA (`:8082`).
+  * **C-CDA XML Parser, Specialty Filter & Strict Loopback Guard (`scripts/`):** Parses Continuity of Care Documents (`ccda_parser.py`), applies deterministic neurology subspecialty rules (`provider_filter.py` for MS CSF LOINCs, headache CGRP/triptans, and epilepsy ASMs/EEGs), and enforces `urllib.parse.urlparse` loopback hostname validation (`localhost`, `127.0.0.1`, `::1`) in `local_vector_indexer.py` (`CIB-EGRESS-20261004`).
+  * **AthenaPractice Clinical Portal & HIE Wire Simulator (`app/`):** FastAPI clinical desktop (`:8086`) rendering patient banners, LOINC lab flowsheets, and a 1-click MLLP HIE Wire Simulator with an immutable `MSA|AA` ACK audit ledger.
 
 #### 🤖 [Athena Operations Automator](https://github.com/jare0014/athena-ops-automator)
-*Local-first clinical operations desktop assistant and native Chrome MV3 side-panel orchestrator for EHR workflow automation with strict HIPAA Safe Harbor PHI redaction.*
-* **Tech Stack:** Python, CustomTkinter, FastAPI, Chrome Extension (Manifest V3), Playwright CDP, SQLite, Pytest (`19/19` tests passing).
+*Healthcare operations automation suite for AthenaOne FHIR R4 / REST APIs, C-CDA specialty chart prep, and Minnesota Statute § 144.292 Release of Information (ROI) & Subpoena compliance.*
+* **Tech Stack:** Python (`httpx`, `pydantic`, `python-dotenv`), Athenahealth FHIR R4 & Proprietary v1 REST API, SQLite (`WAL` mode + `foreign_keys = ON`), Pytest (`19/19` unit tests passing).
 * **Engineering Highlights:**
-  * **Zero-PHI Outbound Prompt Sanitizer (`phi_sanitizer.py`):** Pre-flight regex and contextual validation layer that strips 18 HIPAA Safe Harbor identifiers (names, DOBs, MRNs, phones, SSNs) into `[REDACTED_*]` tokens before any outbound LLM call (`tests/test_phi_sanitizer.py`).
-  * **Scoped Loopback Native Host Bridge:** Bridges a Chrome MV3 Side Panel with a local FastAPI orchestrator over `127.0.0.1:8765`, validating origin headers (`chrome-extension://` and loopback only) and executing dry-run-first clinical form staging.
+  * **AthenaOne OAuth 2.0 & Intake Auditor (`src/auth.py`, `src/intake.py`, `src/documents.py`):** Authenticates against Athenahealth Preview Sandbox (`Practice ID 195900`) and audits appointment schedules, insurance eligibility, and unreviewed faxed referrals.
+  * **Minnesota Statute § 144.292 ROI & Subpoena Compliance Engine (`src/roi_db.py`):** Event-sourced SQLite WAL engine (`roi_tracker.db`) enforcing statutory fee caps (`$0.00` patient portals/continuity of care, `$10.00` flat disability appeal cap, `$22.02` + `$1.64/pg` commercial tier), 30-day statutory deadlines, 14-day legal subpoena objection holds, and immutable `compliance_audit_log` entries (`14/14` statutory tests passing).
+  * **C-CDA Specialty Chart Prep Bridge (`src/chart_prep_bridge.py`):** Routes inbound Athena referral packages through local C-CDA parsing and subspecialty preference filtering (`5/5` auth, intake, and bridge tests passing).
 
 #### 📇 Referring Provider Directory & NPI Verification Suite
-*Standalone Windows desktop application (`PyInstaller` `.exe`), REST API, and SQLite FTS5 search engine indexing 1,700+ regional referring clinicians and facilities.*
-* **Tech Stack:** Python, SQLite3 (FTS5 + WAL mode), CMS NPI Registry API (`npiregistry.cms.hhs.gov`), PyInstaller, Pytest (`9/9` tests passing).
+*Standalone zero-dependency Windows desktop application (`PyInstaller` `.exe`), multi-threaded HTTP/JSON server, and SQLite FTS5 search engine reconciling 24,232 clinic Word records against 52,371 Athena/CPS EMR records.*
+* **Tech Stack:** Python, SQLite3 (FTS5 + WAL mode), HTML5/CSS3/Vanilla JS, Win32 Kernel API (`ctypes`), PyInstaller, Pytest (`10/10` unit tests passing).
 * **Engineering Highlights:**
-  * **Offline-First FTS5 Directory:** Normalizes fragmented clinic Word/CSV exports and live CMS NPI Registry lookups into a single-file SQLite database (`referring_providers.db`) with sub-millisecond prefix search across provider names, NPIs, specialties, and fax routing numbers.
+  * **Cross-Source Reconciliation & Sub-20ms Citrix Search:** Reconciles 24,232 legacy `ADDWORD.docx` entries against 52,371 Athena/CPS CSV rows (`10,584` matched records, `9,700` linked NPIs, `1,303` fax divergence warnings) and overrides `BaseHTTPRequestHandler.address_string` to bypass Windows reverse-DNS timeouts in Citrix sessions.
+  * **CPS 15-Field Copy Drawer, Regional HIM Routing & Win32 Lifecycle:** Provides a 1-to-1 Centricity/Athena Practice *"New Referring Provider"* copy modal, 6,147-clinic regional health system HIM fax routing (HealthPartners, Allina, Fairview, Mayo), and native Win32 `CreateToolhelp32Snapshot` / `TerminateProcess` + HTML5 `pagehide` beacon shutdown.
 
 ---
 
@@ -39,11 +41,11 @@ Start with **[Clinical Interface Bridge](https://github.com/jare0014/clinical-in
 
 #### 🧠 [Always-On Memory Agent](https://github.com/jare0014/always-on-memory-agent-obsidian)
 *Always-on personal memory, codebase indexer, and knowledge graph service powered by Google ADK, local ONNX embeddings, and a native Obsidian Desktop Plugin.*
-* **Tech Stack:** Python, Google ADK, FastEmbed (`BAAI/bge-small-en-v1.5` ONNX), SQLite (FTS5 + Vector + Bipartite Hypergraph), TypeScript (Obsidian API), Three.js / WebGL.
+* **Tech Stack:** Python, Google ADK, FastEmbed (`BAAI/bge-small-en-v1.5` ONNX), SQLite (FTS5 + Vector + Bipartite Hypergraph), TypeScript / JavaScript (Obsidian API, HTML5 2D Canvas 3D Projection).
 * **Engineering Highlights:**
   * **3-Way Reciprocal Rank Fusion (RRF) & Bipartite Role-Aware Hypergraph:** Combines dense ONNX vector similarity, SQLite FTS5 BM25 lexical search, and bipartite hypergraph traversal (`51,468` vertices, `213,389` role-annotated incidence edges) across vault notes.
   * **Syntax-Aware Codebase Indexer (`/search-code`):** Indexes 9,500+ AST/symbol-bounded code chunks across 22 local repositories with incremental SHA-256 content-hash deduplication.
-  * **Interactive 3D Celestial SVD Globe (`MemoryAgentView`):** Native Obsidian `ItemView` rendering a 4-level hierarchical community graph (`L3`–`L0`) projected onto a 3D sphere with real-time pathfinding and zero Dataview flicker.
+  * **Interactive 3D Celestial SVD Globe (`MemoryAgentView`):** Native Obsidian `ItemView` rendering a 4-level hierarchical community graph (`L3`–`L0`) projected onto a 3D sphere via custom HTML5 2D Canvas quaternion rotation and perspective depth-sorting with real-time pathfinding and zero Dataview flicker.
   * **OS Keychain Secret Injection:** Retrieves API credentials via Obsidian `SecretStorage` (Windows Credential Manager / macOS Keychain) and injects them into the child server process via environment variables.
 
 #### 📓 [Obsidian Knowledge Pipeline](https://github.com/jare0014/obsidian-knowledge-pipeline)
@@ -111,16 +113,17 @@ Start with **[Clinical Interface Bridge](https://github.com/jare0014/clinical-in
 *Interactive computational physics playground for simulating deterministic chaos, orbital mechanics, and fractal geometry ([Live Streamlit App](https://chaos-dashboard-khpbj6y6jeedqurug9j6m4.streamlit.app/)).*
 * **Tech Stack:** Python, NumPy, SciPy (`DOP853` 8th-order Runge-Kutta), Matplotlib, Plotly, Streamlit.
 * **Engineering Highlights:**
-  * Decoupled physics integration timesteps from frame rendering to eliminate stroboscopic aliasing and added gravitational softening ($\epsilon$) and Lyapunov energy-drift diagnostics ($10^{-3}\text{ J}$ threshold).
+  * Decoupled physics integration timesteps from frame rendering to eliminate stroboscopic aliasing and added gravitational softening (`ε`) and Lyapunov energy-drift diagnostics (`10⁻³ J` threshold).
 
 #### 🎬 Explainer Studio & Demo Studio
-*Programmatic mathematical animation pipeline (`Manim Community v0.21.0` + `Edge-TTS` neural narration with automated `ffprobe` duration lockstep verification) and config-driven Playwright + FFmpeg screencast studio.*
+*Programmatic mathematical animation pipeline (`Manim Community v0.21.0` + `Edge-TTS` neural narration in `pipeline/render_explainer.py` with automated `ffprobe` duration lockstep padding) and config-driven Playwright + FFmpeg screencast studio.*
 
 ---
 
 ## 🛠️ Technical Toolkit
 
 * **Languages:** Python, TypeScript, JavaScript (ES6+), SQL (SQLite FTS5 / PostgreSQL), Kotlin, C#, HTML5/CSS3, PowerShell
-* **Healthcare & Standards:** HL7 v2.x (`ADT`, `ORU`), HL7 C-CDA R2.1 XML, FHIR R4 (`Patient`, `Condition`, `MedicationStatement`, `Observation`), Mirth Connect, LOINC / SNOMED CT / RxNorm, HIPAA Safe Harbor De-Identification
-* **AI, Retrieval & Data:** Google ADK, FastEmbed (ONNX), ChromaDB, Reciprocal Rank Fusion (RRF), Bipartite Hypergraphs, Google Gemini API, Local Ollama (`qwen2.5`, `gemma3`)
+* **Healthcare & Standards:** HL7 v2.5.1 (`ADT`, `ORU`), HL7 C-CDA R2.1 XML, FHIR R4 (`Patient`, `Observation`, `DocumentReference`), Mirth Connect 4.5, LOINC / RxNorm, MN Statute § 144.292 ROI Compliance, HIPAA Safe Harbor De-Identification
+* **AI, Retrieval & Data:** Google ADK, FastEmbed (ONNX), SQLite FTS5 + Vector Stores, Reciprocal Rank Fusion (RRF), Bipartite Hypergraphs, Google Gemini API, Local Ollama (`qwen2.5`, `gemma3`)
 * **Scientific & Systems:** NumPy, SciPy, NetworkX, Manim, FastAPI, Docker, Playwright, PyInstaller, OS Keychain (`SecretStorage` / `keyring`)
+
