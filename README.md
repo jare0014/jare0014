@@ -27,14 +27,6 @@ I bridge **10+ years of frontline clinical operations and Health Information Sys
   * **Minnesota Statute § 144.292 ROI & Subpoena Engine (`/roi`, `scripts/roi/`):** Concurrent SQLite WAL schema tracking statutory 30-day and 15-day urgency tiers, legal subpoena holds, Subd. 6 & HIPAA electronic fee rules (including complimentary patient/continuity-of-care waivers and configurable clinic fee schedules with statutory ceiling clamping), and disclosure audit logs.
   * **Verification:** Covered by an offline `pytest` suite across MLLP framing, mock TCP socket exchange, C-CDA parsing, loopback firewall checks, FastAPI portal routes, scheduling sweeps, and ROI fee/deadline rules.
 
-### 📇 Referring Provider Directory & NPI Verification Utility *(Private Internal Utility)*
-*Zero-dependency Windows desktop application (`PyInstaller` `.exe`), standard-library loopback HTTP/JSON server (`127.0.0.1`), and SQLite FTS5 search utility built to reconcile un-synced legacy document rosters against EMR provider exports.*
-
-* **Tech Stack:** Python, SQLite3 (FTS5 + WAL mode), HTML5/CSS3/Vanilla JS, Win32 Kernel API (`ctypes`), PyInstaller, Pytest.
-* **Key Capabilities:**
-  * **Multi-Source Reconciliation & NPI Verification:** Ingests `.docx` and `.csv` provider tables, reconciles entries against live CMS NPPES NPI Registry endpoints using fuzzy matching and credential normalization, and flags divergent fax/contact details.
-  * **Enterprise Remote-Session Resilience:** Overrides `BaseHTTPRequestHandler.address_string` to avoid reverse-DNS lookup timeouts in remote desktop/Citrix environments and uses Win32 process lifecycle + `pagehide` beacon cleanup.
-
 ---
 
 ## ⚙️ Full-Stack Automation, Biometrics & Knowledge Systems
@@ -48,28 +40,6 @@ I bridge **10+ years of frontline clinical operations and Health Information Sys
   * **Bidirectional Workout Reconciliation & Activity Hub:** Cross-references local daily note workouts against Google Health sessions using `±5m` duration and category matching to avoid duplicate entries, alongside a unified modal for quick logging Nutrition, Workouts, Mindfulness, and Sleep.
   * **Offline Watched-Folder Ingestion & Formula Engine:** Watches a vault drop folder for Apple Health / Garmin JSON exports via `vault.adapter`, renders theme-aware SVG sparklines and grouped bar charts, and evaluates custom formulas with sliding lookback windows (`rolling_max`, `rolling_min`, `rolling_avg`, `rolling_sum`) and `_prev` / `_yesterday` variables.
 
-### ⚡ [Schedule Assistant & Focus Timer](https://github.com/jare0014/schedule-assistant-focus-timer)
-*Timeblocked calendar dashboard, 7-day interactive habit/task matrix, and Pomodoro focus engine aggregating Google Calendar, Google Tasks, and Todoist with Kotlin Android and Wear OS companion apps.*
-
-* **Tech Stack:** JavaScript (Obsidian API), Python, Kotlin (Jetpack Compose, Room, Wear OS ProtoLayout), Vitest.
-* **Key Capabilities:**
-  * **Interactive 7-Day Weekly Matrix Engine:** Native Markdown table parser and 3-state cell cycler (`[ ]` → `[x]` → `[✕]` skipped) backed by an `mtime`-invalidated read cache and async write mutex.
-  * **Timeout Guardrails & Wearable Sync:** Wraps external API validation calls in a 2,500ms `Promise.race` timeout guard and syncs active Pomodoro timers and nested subtask checklists to Android and Wear OS via local REST and Wearable Data Layer APIs.
-
-### 🧠 [Always-On Memory Agent](https://github.com/jare0014/always-on-memory-agent-obsidian)
-*Local-first personal memory, codebase symbol indexer, and knowledge graph service powered by Google ADK, local ONNX embeddings, and an Obsidian desktop sidebar.*
-
-* **Tech Stack:** Python, Google ADK, FastEmbed (`BAAI/bge-small-en-v1.5` ONNX), SQLite (FTS5 + Vector + Bipartite Hypergraph), TypeScript / JavaScript (Obsidian API, HTML5 2D Canvas).
-* **Key Capabilities:**
-  * **3-Way Reciprocal Rank Fusion (RRF) & Bipartite Hypergraph:** Combines dense ONNX vector similarity, SQLite FTS5 BM25 lexical search, and role-aware bipartite hypergraph traversal across vault notes.
-  * **Syntax-Aware Codebase Indexer (`/search-code`):** Indexes AST/symbol-bounded code chunks across local repositories with SHA-256 content-hash incremental skipping.
-  * **3D Celestial SVD Globe & Keychain Injection:** Renders a 4-level community hierarchy (`L3`–`L0`) in a native Obsidian `ItemView` using custom 2D Canvas quaternion projection, with credentials injected at launch from Obsidian `SecretStorage`.
-
-### 📊 [Omni-Logger](https://github.com/jare0014/omni-logger), [Knowledge Pipeline](https://github.com/jare0014/obsidian-knowledge-pipeline) & [Triage Console](https://github.com/jare0014/Triage-Console-and-Google-Keep-Sync)
-* **Omni-Logger:** Modular desktop ingestion framework for custom HTTP APIs, Bluetooth BLE peripherals (`Bleak`), clipboard screenshot OCR (Gemini / local Ollama), and multi-repo Git logs, isolating personal vault automation inside an untracked `local-hooks/` boundary.
-* **Obsidian Knowledge Pipeline:** Automated research scraper, layout-aware PDF textbook decomposer (`pymupdf4llm`), line-addressable SQLite FTS5 Socratic study index, and NotebookLM export helper.
-* **Triage Console & Google Keep Sync:** Capture-and-triage ETL pipeline syncing Google Keep notes and checklists via `gkeepapi` and OS keyring/keychain token streams into structured project queues and weekly logs.
-
 ---
 
 ## 🔬 Scientific Computing & Additional Systems
@@ -80,11 +50,6 @@ I bridge **10+ years of frontline clinical operations and Health Information Sys
 * **Tech Stack:** Python, NumPy, SciPy (`DOP853` / `RK45`), Matplotlib, Plotly, Streamlit, Pytest.
 * **Key Capabilities:**
   * Decomposes numerical solvers (`simulations/`) from modular Streamlit UI handlers (`dashboard/modes/`) across four interactive physics modules: **Three-Body Orbit** (`DOP853` integration with gravitational softening and Lyapunov/energy diagnostics), **Mandelbrot Set** (vectorized NumPy broadcasting + data sonification explorer), **Double Pendulum** (`RK45`), and **Stochastic Polymer Growth** (3D self-avoiding random walk).
-
-### 📐 Dynamical Representation Geometry (DRG) & Additional Explorations
-* **Dynamical Representation Geometry:** Computational information geometry research suite (`Python`, `NumPy`, `SciPy` `linprog` Wasserstein-1 transport, `NetworkX`) investigating coarse-grained Fisher information retention and directed hypergraph Ollivier-Ricci curvature with explicit claim-supersession tracking.
-* **Quant Market Data & Backtesting Sandbox *(Local Research Suite)*:** Event-driven quote collector, SQLite `WAL` depth snapshot storage, walk-forward backtester with next-open (`T+1`) execution modeling, and risk-gated execution prototype.
-* **Explainer Studio:** Programmatic mathematical animation pipeline combining `Manim Community` and `Edge-TTS` narration with `ffprobe` duration alignment.
 
 ---
 
