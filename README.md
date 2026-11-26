@@ -1,129 +1,95 @@
 # Hi, I'm Alex Jarecki 👋
 
-### Software Engineer | Clinical Data Interoperability, Agentic Systems & Scientific Computing
+### Healthcare Implementation | Clinical Systems & Full-Stack Automation
 
-I build deterministic healthcare data bridges, local-first multi-agent memory and PKM pipelines, quantified-self telemetry tools, and scientific computing simulations.
+I bridge **10+ years of frontline clinical operations and Health Information Systems (HIS) experience**—EHR rollouts, HIE onboarding, staff training, technical SOP authoring, and HIPAA / Release of Information (ROI) compliance—with **hands-on Python, TypeScript, HL7/FHIR, and SQLite engineering**.
 
-Start with **[Clinical Interface Bridge](https://github.com/jare0014/clinical-interface-bridge)** for HL7 v2 / C-CDA / FHIR R4 clinical interoperability, **[Obsidian Health Connect](https://github.com/jare0014/obsidian-health-connect)** (`v1.0.0-beta.18`) for desktop health dashboards and bidirectional workout sync, **[Always-On Memory Agent](https://github.com/jare0014/always-on-memory-agent-obsidian)** for hybrid semantic + hypergraph retrieval, and **[Schedule Assistant & Focus Timer](https://github.com/jare0014/schedule-assistant-focus-timer)** for cross-platform daily planning and Wear OS focus tracking.
+### 🌟 Featured Projects
 
----
-
-## 🚀 Engineering Portfolio by Pillar
-
-### 1. 🩺 Healthcare Interoperability & Clinical Operations
-
-#### 🏥 [Clinical Interface Bridge](https://github.com/jare0014/clinical-interface-bridge)
-*Containerized MLLP/HL7 v2.5.1-to-FHIR R4 clinical integration pipeline, C-CDA XML specialty RAG staging engine, and FastAPI AthenaPractice clinical portal.*
-* **Tech Stack:** Python, NextGen (Mirth) Connect 4.5.2, HAPI FHIR R4 JPA, Java (`DeployBridgeChannels.java`), Rhino JS / E4X, `xml.etree.ElementTree`, FastAPI, SQLite, Local Ollama, Docker Compose (`30/30` offline unit & portal tests passing).
-* **Engineering Highlights:**
-  * **Containerized MLLP-to-FHIR R4 Channels:** Ingests HL7 v2.5.1 `ADT^A01` (Port `6661`) and `ORU^R01` (Port `6662`) messages framed with MLLP (`0x0B..0x1C0D`), applies an in-engine `ER7Serializer` fallback and E4X `XMLList` iteration fix, and routes `Patient` and LOINC-coded `Observation` resources with critical panic flags (`HH`/`LL`/`HU`) into HAPI FHIR JPA (`:8082`).
-  * **C-CDA XML Parser, Specialty Filter & Strict Loopback Guard (`scripts/`):** Parses Continuity of Care Documents (`ccda_parser.py`), applies deterministic neurology subspecialty rules (`provider_filter.py` for MS CSF LOINCs, headache CGRP/triptans, and epilepsy ASMs/EEGs), and enforces `urllib.parse.urlparse` loopback hostname validation (`localhost`, `127.0.0.1`, `::1`) in `local_vector_indexer.py` (`CIB-EGRESS-20261004`).
-  * **AthenaPractice Clinical Portal & HIE Wire Simulator (`app/`):** FastAPI clinical desktop (`:8086`) rendering patient banners, LOINC lab flowsheets, and a 1-click MLLP HIE Wire Simulator with an immutable `MSA|AA` ACK audit ledger.
-
-#### 🤖 [Athena Operations Automator](https://github.com/jare0014/athena-ops-automator)
-*Healthcare operations automation suite for AthenaOne FHIR R4 / REST APIs, C-CDA specialty chart prep, and Minnesota Statute § 144.292 Release of Information (ROI) & Subpoena compliance.*
-* **Tech Stack:** Python (`httpx`, `pydantic`, `python-dotenv`), Athenahealth FHIR R4 & Proprietary v1 REST API, SQLite (`WAL` mode + `foreign_keys = ON`), Pytest (`19/19` unit tests passing).
-* **Engineering Highlights:**
-  * **AthenaOne OAuth 2.0 & Intake Auditor (`src/auth.py`, `src/intake.py`, `src/documents.py`):** Authenticates against Athenahealth Preview Sandbox (`Practice ID 195900`) and audits appointment schedules, insurance eligibility, and unreviewed faxed referrals.
-  * **Minnesota Statute § 144.292 ROI & Subpoena Compliance Engine (`src/roi_db.py`):** Event-sourced SQLite WAL engine (`roi_tracker.db`) enforcing statutory fee caps (`$0.00` patient portals/continuity of care, `$10.00` flat disability appeal cap, `$22.02` + `$1.64/pg` commercial tier), 30-day statutory deadlines, 14-day legal subpoena objection holds, and immutable `compliance_audit_log` entries (`14/14` statutory tests passing).
-  * **C-CDA Specialty Chart Prep Bridge (`src/chart_prep_bridge.py`):** Routes inbound Athena referral packages through local C-CDA parsing and subspecialty preference filtering (`5/5` auth, intake, and bridge tests passing).
-
-#### 📇 Referring Provider Directory & NPI Verification Suite
-*Standalone zero-dependency Windows desktop application (`PyInstaller` `.exe`), multi-threaded HTTP/JSON server, and SQLite FTS5 search engine reconciling 24,232 clinic Word records against 52,371 Athena/CPS EMR records.*
-* **Tech Stack:** Python, SQLite3 (FTS5 + WAL mode), HTML5/CSS3/Vanilla JS, Win32 Kernel API (`ctypes`), PyInstaller, Pytest (`10/10` unit tests passing).
-* **Engineering Highlights:**
-  * **Cross-Source Reconciliation & Sub-20ms Citrix Search:** Reconciles 24,232 legacy `ADDWORD.docx` entries against 52,371 Athena/CPS CSV rows (`10,584` matched records, `9,700` linked NPIs, `1,303` fax divergence warnings) and overrides `BaseHTTPRequestHandler.address_string` to bypass Windows reverse-DNS timeouts in Citrix sessions.
-  * **CPS 15-Field Copy Drawer, Regional HIM Routing & Win32 Lifecycle:** Provides a 1-to-1 Centricity/Athena Practice *"New Referring Provider"* copy modal, 6,147-clinic regional health system HIM fax routing (HealthPartners, Allina, Fairview, Mayo), and native Win32 `CreateToolhelp32Snapshot` / `TerminateProcess` + HTML5 `pagehide` beacon shutdown.
+| Project | Domain | Summary |
+| :--- | :--- | :--- |
+| **[Clinical Interface Bridge](https://github.com/jare0014/clinical-interface-bridge)** | Clinical Interoperability & Operations | Containerized MLLP / HL7 v2.5.1-to-FHIR R4 pipeline (Mirth Connect 4.5.2 + HAPI FHIR JPA), C-CDA XML specialty pre-visit sweeper, FastAPI clinical desktop & HIE wire simulator (`:8086`), and Minnesota Statute § 144.292 SQLite WAL ROI engine. |
+| **[Obsidian Health Connect](https://github.com/jare0014/obsidian-health-connect)** | Cross-Platform Health Telemetry (`v1.0.0-beta.18`) | Privacy-first Desktop & Mobile (`isDesktopOnly: false`) Obsidian plugin syncing Sleep, HRV, Workouts, Hydration, and Nutrition via Google Health v4 OAuth and watched-folder JSON drops with bidirectional workout reconciliation and zero-dependency SVG charts. |
+| **[Chaos Dashboard](https://github.com/jare0014/chaos-dashboard)** | Computational Physics & Interactive Visualization | Modular Streamlit application simulating three-body orbital mechanics (`DOP853`), vectorized Mandelbrot fractals, double pendulums (`RK45`), and 3D stochastic polymer growth ([Live Streamlit App](https://chaos-dashboard-khpbj6y6jeedqurug9j6m4.streamlit.app/), free-tier cold start ~15s). |
 
 ---
 
-### 2. 🧠 Agentic PKM & Hybrid Memory Infrastructure
+## 🩺 Healthcare Implementation & Clinical Systems
 
-#### 🧠 [Always-On Memory Agent](https://github.com/jare0014/always-on-memory-agent-obsidian)
-*Always-on personal memory, codebase indexer, and knowledge graph service powered by Google ADK, local ONNX embeddings, and a native Obsidian Desktop Plugin.*
-* **Tech Stack:** Python, Google ADK, FastEmbed (`BAAI/bge-small-en-v1.5` ONNX), SQLite (FTS5 + Vector + Bipartite Hypergraph), TypeScript / JavaScript (Obsidian API, HTML5 2D Canvas 3D Projection).
-* **Engineering Highlights:**
-  * **3-Way Reciprocal Rank Fusion (RRF) & Bipartite Role-Aware Hypergraph:** Combines dense ONNX vector similarity, SQLite FTS5 BM25 lexical search, and bipartite hypergraph traversal (`51,468` vertices, `213,389` role-annotated incidence edges) across vault notes.
-  * **Syntax-Aware Codebase Indexer (`/search-code`):** Indexes 9,500+ AST/symbol-bounded code chunks across 22 local repositories with incremental SHA-256 content-hash deduplication.
-  * **Interactive 3D Celestial SVD Globe (`MemoryAgentView`):** Native Obsidian `ItemView` rendering a 4-level hierarchical community graph (`L3`–`L0`) projected onto a 3D sphere via custom HTML5 2D Canvas quaternion rotation and perspective depth-sorting with real-time pathfinding and zero Dataview flicker.
-  * **OS Keychain Secret Injection:** Retrieves API credentials via Obsidian `SecretStorage` (Windows Credential Manager / macOS Keychain) and injects them into the child server process via environment variables.
+### 🏥 [Clinical Interface Bridge](https://github.com/jare0014/clinical-interface-bridge)
+*Containerized clinical integration sandbox, specialty intake & pre-visit scheduling suite, and HIM Release of Information (ROI) platform.*
 
-#### 📓 [Obsidian Knowledge Pipeline](https://github.com/jare0014/obsidian-knowledge-pipeline)
-*Automated research scraping, layout-aware PDF textbook decomposition, Socratic tutoring index, and NotebookLM podcast server for Obsidian.*
-* **Tech Stack:** JavaScript (Obsidian API), Python (`pymupdf4llm`, `BeautifulSoup`), Google Gemini API, Ollama, `notebooklm-py`.
-* **Engineering Highlights:**
-  * **Layout-Aware Textbook Engine & SHA-256 Line-Addressable Tutor (`textbook_tutor_index.py`):** Decomposes multi-chapter textbooks locally via `pymupdf4llm` and builds a line-addressable SQLite FTS5 chapter/heading index for cited Socratic tutoring.
-  * **Unicode Math Bridge & Substance Gate:** Translates LaTeX math expressions into Unicode for crash-free Mermaid.js mind maps and enforces a 300-word substance gate with open-access full-text fallback before triggering LLM synthesis.
+* **Tech Stack:** Python, FastAPI, NextGen (Mirth) Connect 4.5.2, HAPI FHIR R4 JPA, Java (`DeployBridgeChannels.java`), Rhino JS / E4X, `xml.etree.ElementTree`, SQLite (`WAL` + foreign keys), Local Ollama / TF-IDF, Docker Compose, Pytest.
+* **Key Capabilities:**
+  * **MLLP-to-FHIR R4 Channels (`channels/`, `scripts/transformers/`):** Frames synthetic HL7 v2.5.1 `ADT^A01`/`A08` (Port `6661`) and `ORU^R01` (Port `6662`) messages with MLLP (`0x0B..0x1C0D`), converts `PID`/`PV1` and `OBR`/`OBX` segments into FHIR R4 `Patient` and LOINC-coded `Observation` resources with critical panic flags (`HH`/`LL`/`HU`), includes an in-engine `ER7Serializer` fallback and E4X `XMLList` iteration fix, and returns synchronous `MSA|AA`/`AE`/`AR` acknowledgments.
+  * **Clinical Desktop Portal, Orders & Mock HIE (`app/`, Host Port `8086`):** FastAPI clinical portal (`St. Jude EHR` / `St. Jude Neurology Clinic` sandbox data) providing patient banners, LOINC lab flowsheets, `Patient → Order → Attached Result` diagnostics tracking, encounter document viewers, and a 1-click MLLP HIE Wire Simulator with an audit ledger.
+  * **C-CDA Pre-Visit Sweeper & Loopback-Restricted Vector Store (`scripts/`):** Parses Continuity of Care Documents (`ccda_parser.py`), applies deterministic neurology subspecialty rules (`provider_filter.py`), stages 2-business-day QIE pre-visit chart-prep drafts (`/scheduling`), integrates an OAuth 2.0 adapter for the athenahealth athenaOne Preview REST Sandbox (`195900`), and enforces strict `urllib.parse.urlparse` loopback hostname validation (`localhost`, `127.0.0.1`, `::1`) in `local_vector_indexer.py`.
+  * **Minnesota Statute § 144.292 ROI & Subpoena Engine (`/roi`, `scripts/roi/`):** Concurrent SQLite WAL schema tracking statutory 30-day and 15-day urgency tiers, legal subpoena holds, Subd. 6 & HIPAA electronic fee rules (including complimentary patient/continuity-of-care waivers and configurable clinic fee schedules with statutory ceiling clamping), and disclosure audit logs.
+  * **Verification:** Covered by an offline `pytest` suite across MLLP framing, mock TCP socket exchange, C-CDA parsing, loopback firewall checks, FastAPI portal routes, scheduling sweeps, and ROI fee/deadline rules.
 
-#### 📥 [Triage Console & Google Keep Sync](https://github.com/jare0014/google-keep-sync)
-*Capture-and-triage ETL pipeline syncing Google Keep notes and checklists into structured Obsidian project queues, weekly matrices, and daily logs.*
-* **Tech Stack:** Python (`gkeepapi`, `keyring`), JavaScript (Obsidian API), Obsidian `SecretStorage`.
-* **Engineering Highlights:**
-  * **Interactive Triage Console & Direct Routing:** Routes incoming notes into Project Dev Logs, Weekly Note day headings (`#### YYYY-MM-DD`), nutrition registries, or expense tables while passing refreshed `gkeepapi` tokens back through memory streams to OS keychain storage.
+### 📇 Referring Provider Directory & NPI Verification Utility *(Private Internal Utility)*
+*Zero-dependency Windows desktop application (`PyInstaller` `.exe`), standard-library loopback HTTP/JSON server (`127.0.0.1`), and SQLite FTS5 search utility built to reconcile un-synced legacy document rosters against EMR provider exports.*
+
+* **Tech Stack:** Python, SQLite3 (FTS5 + WAL mode), HTML5/CSS3/Vanilla JS, Win32 Kernel API (`ctypes`), PyInstaller, Pytest.
+* **Key Capabilities:**
+  * **Multi-Source Reconciliation & NPI Verification:** Ingests `.docx` and `.csv` provider tables, reconciles entries against live CMS NPPES NPI Registry endpoints using fuzzy matching and credential normalization, and flags divergent fax/contact details.
+  * **Enterprise Remote-Session Resilience:** Overrides `BaseHTTPRequestHandler.address_string` to avoid reverse-DNS lookup timeouts in remote desktop/Citrix environments and uses Win32 process lifecycle + `pagehide` beacon cleanup.
 
 ---
 
-### 3. ⌚ Quantified-Self Biometrics & Multi-Device Productivity
+## ⚙️ Full-Stack Automation, Biometrics & Knowledge Systems
 
-#### 🏃 [Obsidian Health Connect](https://github.com/jare0014/obsidian-health-connect) (`v1.0.0-beta.18`)
-*Privacy-first Obsidian desktop plugin that syncs and visualizes Sleep, HRV, Readiness, Workouts, Hydration, and Nutrition from Google Health v4, Fitbit, Apple Health JSON drops, and daily notes.*
-* **Tech Stack:** TypeScript, Obsidian API, Google Health REST API v4 (OAuth 2.0), Zero-Dependency SVG Charts, Vitest (`16/16` unit tests passing).
-* **Engineering Highlights:**
-  * **Bidirectional Workout Reconciliation & Activity Hub:** Cross-references local daily note workouts against Google Health cloud sessions using ±5m duration and category matching to upload unrecorded local workouts without creating duplicates.
-  * **Sliding-Window Formula Engine:** Evaluates multi-day rolling lookback functions (`rolling_max`, `rolling_min`, `rolling_avg`, `rolling_sum`) and single-day `_prev` variables across historical daily note frontmatter in `< 1 ms`.
-  * **Try it:** [Account-free sample-data walkthrough](https://github.com/jare0014/obsidian-health-connect/blob/main/docs/TRY-THE-DASHBOARD.md).
+### 🏃 [Obsidian Health Connect](https://github.com/jare0014/obsidian-health-connect) (`v1.0.0-beta.18`)
+*Privacy-first Obsidian plugin for **Desktop and Mobile (`isDesktopOnly: false`)** that syncs and visualizes Sleep, HRV, Readiness, Workouts, Hydration, and Nutrition in daily notes.*
 
-#### ⚡ [Schedule Assistant & Focus Timer](https://github.com/jare0014/schedule-assistant-focus-timer)
-*Timeblocked calendar dashboard, 7-day interactive habit/task matrix, and Pomodoro focus engine aggregating Google Calendar, Google Tasks, and Todoist with Android and Wear OS companion apps.*
-* **Tech Stack:** JavaScript (Obsidian API), Python, Kotlin (Jetpack Compose, Room, Wear OS ProtoLayout), Vitest (`11/11` tests passing).
-* **Engineering Highlights:**
-  * **Interactive 7-Day Weekly Matrix Engine:** Native Markdown table parser and state cycler (`[ ]` → `[x]` → `[✕]` cancelled) backed by an `mtime`-invalidated read cache and async write mutex to prevent race conditions during rapid clicks.
-  * **Promise-Race UI Flow Control & Wear OS Sync:** Wraps external API validation calls in a 2,500ms `Promise.race` timeout guard and synchronizes active Pomodoro countdowns and nested subtask checklists to a Wear OS watch app and tile over local REST + Wearable Data Layer APIs.
+* **Tech Stack:** TypeScript, Obsidian API (`requestUrl`, `vault.adapter`, `SecretStorage`), Google Health REST API v4 (OAuth 2.0), Zero-Dependency SVG Charts, `node --test`.
+* **Key Capabilities:**
+  * **Cross-Platform OAuth & Sync Guardrails:** Runs on Windows, macOS, Linux, iOS, and Android using `requestUrl`, per-vault scoped Keychain `SecretStorage`, `MobileOAuthModal` for mobile redirect authorization, and a single-device auto-sync ownership guard to prevent simultaneous multi-device write conflicts.
+  * **Bidirectional Workout Reconciliation & Activity Hub:** Cross-references local daily note workouts against Google Health sessions using `±5m` duration and category matching to avoid duplicate entries, alongside a unified modal for quick logging Nutrition, Workouts, Mindfulness, and Sleep.
+  * **Offline Watched-Folder Ingestion & Formula Engine:** Watches a vault drop folder for Apple Health / Garmin JSON exports via `vault.adapter`, renders theme-aware SVG sparklines and grouped bar charts, and evaluates custom formulas with sliding lookback windows (`rolling_max`, `rolling_min`, `rolling_avg`, `rolling_sum`) and `_prev` / `_yesterday` variables.
 
-#### 📊 [Omni-Logger Telemetry Engine](https://github.com/jare0014/omni-logger)
-*Modular desktop telemetry ingestion framework for custom HTTP APIs, Bluetooth BLE peripherals, clipboard OCR screenshots, and multi-repo Git commit logs.*
-* **Tech Stack:** JavaScript (Obsidian API), Python (`Bleak` BLE, Pillow), Node.js `child_process`.
-* **Engineering Highlights:**
-  * **Deterministic Biometric Parser Bypass:** Parses structured health and nutrition JSON payloads through deterministic JavaScript timezone and unit normalizers, reserving LLM extraction strictly for unstructured OCR screenshots and custom APIs.
-  * **Untracked Local Hook Architecture (`local-hooks/`):** Isolates personal vault automation hooks in a gitignored `local-hooks/` directory loaded dynamically at runtime so public plugin releases remain clean of personal paths.
+### ⚡ [Schedule Assistant & Focus Timer](https://github.com/jare0014/schedule-assistant-focus-timer)
+*Timeblocked calendar dashboard, 7-day interactive habit/task matrix, and Pomodoro focus engine aggregating Google Calendar, Google Tasks, and Todoist with Kotlin Android and Wear OS companion apps.*
 
----
+* **Tech Stack:** JavaScript (Obsidian API), Python, Kotlin (Jetpack Compose, Room, Wear OS ProtoLayout), Vitest.
+* **Key Capabilities:**
+  * **Interactive 7-Day Weekly Matrix Engine:** Native Markdown table parser and 3-state cell cycler (`[ ]` → `[x]` → `[✕]` skipped) backed by an `mtime`-invalidated read cache and async write mutex.
+  * **Timeout Guardrails & Wearable Sync:** Wraps external API validation calls in a 2,500ms `Promise.race` timeout guard and syncs active Pomodoro timers and nested subtask checklists to Android and Wear OS via local REST and Wearable Data Layer APIs.
 
-### 4. 📈 Quantitative Execution & High-Reliability Diagnostics
+### 🧠 [Always-On Memory Agent](https://github.com/jare0014/always-on-memory-agent-obsidian)
+*Local-first personal memory, codebase symbol indexer, and knowledge graph service powered by Google ADK, local ONNX embeddings, and an Obsidian desktop sidebar.*
 
-#### 📈 Quant Algorithmic Trading & Execution Engine *(Proprietary Local Suite)*
-*Event-driven market scanner, Level 2 order-book execution engine, lookahead-free walk-forward backtester, and account-aligned shadow replay suite.*
-* **Tech Stack:** Python, NumPy, Pandas, SQLite (`WAL` mode), Pytest (`80/80` unit tests passing across 18 test suites).
-* **Engineering Highlights:**
-  * **Fail-Closed Execution & Stop-Attachment Refusal Guard:** Enforces pre-submit buying-power clamp checks, Regular Trading Hours (RTH) session gates, and fail-closed emergency flatten triggers if a protective stop order fails to attach after fill confirmation.
-  * **30s Continuous Depth Collector & Shadow Replay:** Captures 30-second multi-level order-book imbalance snapshots (`imbalance_1`, `imbalance_3`, `imbalance_5`, spread bps) into SQLite (`tiered_continuous`) and runs account-aligned shadow replays with decision-prefix parity diagnostics.
-  * **Lookahead-Free Walk-Forward Backtester:** Vectorized NumPy indicator pre-computation paired with strict next-open (`T+1`) execution fill timing, slippage modeling, and 50% staggered liquidity / PDT guardrails.
+* **Tech Stack:** Python, Google ADK, FastEmbed (`BAAI/bge-small-en-v1.5` ONNX), SQLite (FTS5 + Vector + Bipartite Hypergraph), TypeScript / JavaScript (Obsidian API, HTML5 2D Canvas).
+* **Key Capabilities:**
+  * **3-Way Reciprocal Rank Fusion (RRF) & Bipartite Hypergraph:** Combines dense ONNX vector similarity, SQLite FTS5 BM25 lexical search, and role-aware bipartite hypergraph traversal across vault notes.
+  * **Syntax-Aware Codebase Indexer (`/search-code`):** Indexes AST/symbol-bounded code chunks across local repositories with SHA-256 content-hash incremental skipping.
+  * **3D Celestial SVD Globe & Keychain Injection:** Renders a 4-level community hierarchy (`L3`–`L0`) in a native Obsidian `ItemView` using custom 2D Canvas quaternion projection, with credentials injected at launch from Obsidian `SecretStorage`.
+
+### 📊 [Omni-Logger](https://github.com/jare0014/omni-logger), [Knowledge Pipeline](https://github.com/jare0014/obsidian-knowledge-pipeline) & [Triage Console](https://github.com/jare0014/Triage-Console-and-Google-Keep-Sync)
+* **Omni-Logger:** Modular desktop ingestion framework for custom HTTP APIs, Bluetooth BLE peripherals (`Bleak`), clipboard screenshot OCR (Gemini / local Ollama), and multi-repo Git logs, isolating personal vault automation inside an untracked `local-hooks/` boundary.
+* **Obsidian Knowledge Pipeline:** Automated research scraper, layout-aware PDF textbook decomposer (`pymupdf4llm`), line-addressable SQLite FTS5 Socratic study index, and NotebookLM export helper.
+* **Triage Console & Google Keep Sync:** Capture-and-triage ETL pipeline syncing Google Keep notes and checklists via `gkeepapi` and OS keyring/keychain token streams into structured project queues and weekly logs.
 
 ---
 
-### 5. 🔬 Scientific Computing, Information Geometry & Media Studios
+## 🔬 Scientific Computing & Additional Systems
 
-#### 📐 Dynamical Representation Geometry (DRG)
-*Computational information geometry research suite investigating coarse-grained Fisher information retention and Ollivier-Ricci curvature on directed and undirected graphs.*
-* **Tech Stack:** Python, NumPy, SciPy (`linprog` Wasserstein-1 transport), NetworkX, Pytest (`10/10` verification tests passing).
-* **Engineering Highlights:**
-  * **Exact Small-Graph Replication & Hypergraph Curvature Protocol:** Independently replicated Parts A/B/C small-graph exact probability transport benchmarks (`SMALL_GRAPH_REPLICATION_20261003.md`) and implemented a 3-way split-step directed hypergraph Ollivier-Ricci curvature (`κ_HORC`) framework with null-model surrogates.
+### 🌌 [Chaos Dashboard](https://github.com/jare0014/chaos-dashboard)
+*Interactive computational physics playground for simulating deterministic chaos, orbital mechanics, and fractal geometry ([Live Streamlit App](https://chaos-dashboard-khpbj6y6jeedqurug9j6m4.streamlit.app/), free-tier Streamlit Cloud; may take ~15s to wake).*
 
-#### 🌌 [Chaos Dashboard](https://github.com/jare0014/chaos-dashboard)
-*Interactive computational physics playground for simulating deterministic chaos, orbital mechanics, and fractal geometry ([Live Streamlit App](https://chaos-dashboard-khpbj6y6jeedqurug9j6m4.streamlit.app/)).*
-* **Tech Stack:** Python, NumPy, SciPy (`DOP853` 8th-order Runge-Kutta), Matplotlib, Plotly, Streamlit.
-* **Engineering Highlights:**
-  * Decoupled physics integration timesteps from frame rendering to eliminate stroboscopic aliasing and added gravitational softening (`ε`) and Lyapunov energy-drift diagnostics (`10⁻³ J` threshold).
+* **Tech Stack:** Python, NumPy, SciPy (`DOP853` / `RK45`), Matplotlib, Plotly, Streamlit, Pytest.
+* **Key Capabilities:**
+  * Decomposes numerical solvers (`simulations/`) from modular Streamlit UI handlers (`dashboard/modes/`) across four interactive physics modules: **Three-Body Orbit** (`DOP853` integration with gravitational softening and Lyapunov/energy diagnostics), **Mandelbrot Set** (vectorized NumPy broadcasting + data sonification explorer), **Double Pendulum** (`RK45`), and **Stochastic Polymer Growth** (3D self-avoiding random walk).
 
-#### 🎬 Explainer Studio & Demo Studio
-*Programmatic mathematical animation pipeline (`Manim Community v0.21.0` + `Edge-TTS` neural narration in `pipeline/render_explainer.py` with automated `ffprobe` duration lockstep padding) and config-driven Playwright + FFmpeg screencast studio.*
+### 📐 Dynamical Representation Geometry (DRG) & Additional Explorations
+* **Dynamical Representation Geometry:** Computational information geometry research suite (`Python`, `NumPy`, `SciPy` `linprog` Wasserstein-1 transport, `NetworkX`) investigating coarse-grained Fisher information retention and directed hypergraph Ollivier-Ricci curvature with explicit claim-supersession tracking.
+* **Quant Market Data & Backtesting Sandbox *(Local Research Suite)*:** Event-driven quote collector, SQLite `WAL` depth snapshot storage, walk-forward backtester with next-open (`T+1`) execution modeling, and risk-gated execution prototype.
+* **Explainer Studio:** Programmatic mathematical animation pipeline combining `Manim Community` and `Edge-TTS` narration with `ffprobe` duration alignment.
 
 ---
 
 ## 🛠️ Technical Toolkit
 
-* **Languages:** Python, TypeScript, JavaScript (ES6+), SQL (SQLite FTS5 / PostgreSQL), Kotlin, C#, HTML5/CSS3, PowerShell
-* **Healthcare & Standards:** HL7 v2.5.1 (`ADT`, `ORU`), HL7 C-CDA R2.1 XML, FHIR R4 (`Patient`, `Observation`, `DocumentReference`), Mirth Connect 4.5, LOINC / RxNorm, MN Statute § 144.292 ROI Compliance, HIPAA Safe Harbor De-Identification
-* **AI, Retrieval & Data:** Google ADK, FastEmbed (ONNX), SQLite FTS5 + Vector Stores, Reciprocal Rank Fusion (RRF), Bipartite Hypergraphs, Google Gemini API, Local Ollama (`qwen2.5`, `gemma3`)
-* **Scientific & Systems:** NumPy, SciPy, NetworkX, Manim, FastAPI, Docker, Playwright, PyInstaller, OS Keychain (`SecretStorage` / `keyring`)
-
+* **Clinical Systems & Healthcare Standards:** HL7 v2.5.1 (`ADT`, `ORU`), MLLP Framing & `MSA` ACKs, NextGen (Mirth) Connect 4.5.2, Qvera Interface Engine (QIE workflow & training), HL7 C-CDA R2.1 XML, FHIR R4 (`Patient`, `Observation`), LOINC / RxNorm, EpicCare Link & Care Everywhere, AthenaPractice, SmartPACS / DICOM, MN Statute § 144.292 ROI Compliance
+* **Languages & Frameworks:** Python, TypeScript, JavaScript (ES6+), SQL (SQLite FTS5 / WAL), FastAPI, Kotlin (Jetpack Compose / Wear OS), Streamlit, HTML5/CSS3, PowerShell
+* **Data, Retrieval & Automation:** SQLite Vector & FTS5, FastEmbed (ONNX), Reciprocal Rank Fusion (RRF), Google Health REST v4, OAuth 2.0, Docker Compose, Pytest, Vitest, PyInstaller, OS Keychain (`SecretStorage` / `keyring`)
